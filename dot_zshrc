@@ -1,150 +1,16 @@
 #!/usr/bin/env zsh
 # ~/.zshrc — managed by chezmoi
-# Aliases live in ~/.config/zsh/aliases.zsh.
+#
+# Loads ~/.config/zsh/*.zsh in number order. Nothing else belongs here:
+#   00-path         PATH and Homebrew
+#   10-options      history, key bindings, editor
+#   20-completion   completion system and shell plugins
+#   30-tools        every file in tools/, one per tool
+#   40-aliases      aliases and small functions
+#   50-local        ~/.localrc (secrets and per-machine settings, untracked)
+#   90-prompt       starship
 
-# ---------------------------------------------------------------------------
-# Path setup (early, before any tools)
-# ---------------------------------------------------------------------------
-
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/.cargo/bin:$PATH"
-
-# Homebrew (Apple Silicon)
-eval "$(/opt/homebrew/bin/brew shellenv)"
-
-# ---------------------------------------------------------------------------
-# History
-# ---------------------------------------------------------------------------
-
-HISTFILE=~/.zsh_history
-HISTSIZE=10000
-SAVEHIST=10000
-setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE EXTENDED_HISTORY
-
-# ---------------------------------------------------------------------------
-# Line editing
-# ---------------------------------------------------------------------------
-
-# Force emacs keys. zsh picks vi mode when it starts with EDITOR/VISUAL
-# containing "vi", which tmux panes inherit, and Option+Backspace then
-# drops into vi command mode instead of deleting a word.
-bindkey -e
-
-# ---------------------------------------------------------------------------
-# Completion (must be set up before sourcing plugins)
-# ---------------------------------------------------------------------------
-
-# zsh-completions FPATH (Homebrew location)
-FPATH="/opt/homebrew/share/zsh-completions:$FPATH"
-
-autoload -Uz compinit && compinit
-
-# Case-insensitive completion for lowercase
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
-
-# ---------------------------------------------------------------------------
-# Shell plugins
-# ---------------------------------------------------------------------------
-
-# fzf-tab must load BEFORE zsh-syntax-highlighting and AFTER compinit
-[[ -f /opt/homebrew/share/fzf-tab/fzf-tab.zsh ]] && source /opt/homebrew/share/fzf-tab/fzf-tab.zsh
-[[ -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-[[ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-# fzf shell integration (Ctrl-R history search, Ctrl-T file picker, **<Tab>)
-command -v fzf &>/dev/null && source <(fzf --zsh)
-
-# ---------------------------------------------------------------------------
-# Tool initialization
-# ---------------------------------------------------------------------------
-
-# mise — runtime version manager (replaces rbenv, pyenv, nvm, etc.)
-command -v mise &>/dev/null && eval "$(mise activate zsh)"
-
-# zoxide — smart cd (`z <pattern>` jumps to frecent matches; `zi` for picker)
-command -v zoxide &>/dev/null && eval "$(zoxide init zsh)"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-[[ -d "$BUN_INSTALL/bin" ]] && export PATH="$BUN_INSTALL/bin:$PATH"
-[[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
-
-# pyenv (only if installed; mise can replace this)
-export PYENV_ROOT="$HOME/.pyenv"
-if [[ -d "$PYENV_ROOT/bin" ]]; then
-    export PATH="$PYENV_ROOT/bin:$PATH"
-    command -v pyenv &>/dev/null && eval "$(pyenv init -)"
-fi
-
-# NTM — Named Tmux Manager (and its safety wrappers)
-if command -v ntm &>/dev/null; then
-    eval "$(ntm shell zsh)"
-    export PATH="$HOME/.ntm/bin:$PATH"
-fi
-
-# beads_rust (br)
-unalias br 2>/dev/null  # br installer leaves a conflicting alias sometimes
-
-# ---------------------------------------------------------------------------
-# OS-specific PATH additions
-# ---------------------------------------------------------------------------
-
-# LM Studio (only present if you've installed the app)
-[[ -d "$HOME/.lmstudio/bin" ]] && export PATH="$PATH:$HOME/.lmstudio/bin"
-
-# ---------------------------------------------------------------------------
-# Editor
-# ---------------------------------------------------------------------------
-
-export EDITOR='nvim'
-export VISUAL='nvim'
-
-# ---------------------------------------------------------------------------
-# Aliases (cross-platform; OS-specifics stay in this file)
-# ---------------------------------------------------------------------------
-
-[[ -f ~/.config/zsh/aliases.zsh ]] && source ~/.config/zsh/aliases.zsh
-
-# Mac clipboard helpers
-alias copy='pbcopy'
-alias paste='pbpaste'
-
-# ---------------------------------------------------------------------------
-# Per-machine local overrides (untracked, machine-specific)
-# ---------------------------------------------------------------------------
-
-[[ -f ~/.localrc ]] && source ~/.localrc
-
-# ---------------------------------------------------------------------------
-# Prompt (must be last — starship overrides PS1)
-# ---------------------------------------------------------------------------
-
-command -v starship &>/dev/null && eval "$(starship init zsh)"
-
-# The following lines have been added by Docker Desktop to enable Docker CLI completions.
-fpath=($HOME/.docker/completions $fpath)
-autoload -Uz compinit
-(( ${+_comps[docker]} )) || compinit
-# End of Docker CLI completions
-
-# dcg: warn if hook was silently removed from Claude Code settings
-if command -v dcg &>/dev/null && command -v jq &>/dev/null; then
-  (
-    dcg_claude_dir="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-    case "$dcg_claude_dir" in
-      "~") dcg_claude_dir="$HOME" ;;
-      "~/"*) dcg_claude_dir="$HOME/${dcg_claude_dir#"~/"}" ;;
-    esac
-    case "$dcg_claude_dir" in
-      /*) ;;
-      *) dcg_claude_dir="$PWD/$dcg_claude_dir" ;;
-    esac
-    dcg_claude_settings="${dcg_claude_dir%/}/settings.json"
-    if { [ -n "${CLAUDE_CONFIG_DIR:-}" ] || [ -f "$dcg_claude_settings" ]; } && \
-       { [ ! -f "$dcg_claude_settings" ] || \
-         ! jq -e '.hooks.PreToolUse[]? | select(.hooks[]?.command | test("dcg\"?$"))' \
-           "$dcg_claude_settings" &>/dev/null; }; then
-      printf '\033[1;33m[dcg] Hook missing from %s — run: dcg install\033[0m\n' "$dcg_claude_settings"
-    fi
-  )
-fi
+for _zsh_file in ~/.config/zsh/[0-9]*.zsh(N); do
+    source "$_zsh_file"
+done
+unset _zsh_file
