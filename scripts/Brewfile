@@ -91,7 +91,6 @@ cask "font-menlo-for-powerline"
 
 # GUI dev apps
 cask "tableplus"
-cask "figma"
 
 # AI coding assistants and apps
 cask "codex"          # CLI; Claude Code uses its native installer in install-mac.sh
