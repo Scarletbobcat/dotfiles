@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # ~/.zshrc — managed by chezmoi
-# OS-specific bits are templated; aliases live in ~/.config/zsh/aliases.zsh.
+# Aliases live in ~/.config/zsh/aliases.zsh.
 
 # ---------------------------------------------------------------------------
 # Path setup (early, before any tools)
@@ -9,10 +9,8 @@
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.cargo/bin:$PATH"
 
-{{ if eq .chezmoi.os "darwin" -}}
 # Homebrew (Apple Silicon)
 eval "$(/opt/homebrew/bin/brew shellenv)"
-{{- end }}
 
 # ---------------------------------------------------------------------------
 # History
@@ -36,10 +34,8 @@ bindkey -e
 # Completion (must be set up before sourcing plugins)
 # ---------------------------------------------------------------------------
 
-{{ if eq .chezmoi.os "darwin" -}}
 # zsh-completions FPATH (Homebrew location)
 FPATH="/opt/homebrew/share/zsh-completions:$FPATH"
-{{- end }}
 
 autoload -Uz compinit && compinit
 
@@ -47,20 +43,13 @@ autoload -Uz compinit && compinit
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
 
 # ---------------------------------------------------------------------------
-# Shell plugins (paths differ between Mac/brew and Arch/yay)
+# Shell plugins
 # ---------------------------------------------------------------------------
 
-{{ if eq .chezmoi.os "darwin" -}}
 # fzf-tab must load BEFORE zsh-syntax-highlighting and AFTER compinit
 [[ -f /opt/homebrew/share/fzf-tab/fzf-tab.zsh ]] && source /opt/homebrew/share/fzf-tab/fzf-tab.zsh
 [[ -f /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 [[ -f /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-{{ else if eq .chezmoi.os "linux" -}}
-# Arch package paths (zsh-fzf-tab-git from AUR, others from extra)
-[[ -f /usr/share/zsh/plugins/fzf-tab/fzf-tab.plugin.zsh ]] && source /usr/share/zsh/plugins/fzf-tab/fzf-tab.plugin.zsh
-[[ -f /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]] && source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-[[ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] && source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-{{- end }}
 
 # fzf shell integration (Ctrl-R history search, Ctrl-T file picker, **<Tab>)
 command -v fzf &>/dev/null && source <(fzf --zsh)
@@ -100,10 +89,8 @@ unalias br 2>/dev/null  # br installer leaves a conflicting alias sometimes
 # OS-specific PATH additions
 # ---------------------------------------------------------------------------
 
-{{ if eq .chezmoi.os "darwin" -}}
 # LM Studio (only present if you've installed the app)
 [[ -d "$HOME/.lmstudio/bin" ]] && export PATH="$PATH:$HOME/.lmstudio/bin"
-{{- end }}
 
 # ---------------------------------------------------------------------------
 # Editor
@@ -118,15 +105,9 @@ export VISUAL='nvim'
 
 [[ -f ~/.config/zsh/aliases.zsh ]] && source ~/.config/zsh/aliases.zsh
 
-{{ if eq .chezmoi.os "darwin" -}}
 # Mac clipboard helpers
 alias copy='pbcopy'
 alias paste='pbpaste'
-{{ else if eq .chezmoi.os "linux" -}}
-# Wayland clipboard helpers (Omarchy/Hyprland)
-alias copy='wl-copy'
-alias paste='wl-paste'
-{{- end }}
 
 # ---------------------------------------------------------------------------
 # Per-machine local overrides (untracked, machine-specific)
@@ -140,13 +121,11 @@ alias paste='wl-paste'
 
 command -v starship &>/dev/null && eval "$(starship init zsh)"
 
-{{ if eq .chezmoi.os "darwin" -}}
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
 fpath=($HOME/.docker/completions $fpath)
 autoload -Uz compinit
 (( ${+_comps[docker]} )) || compinit
 # End of Docker CLI completions
-{{- end }}
 
 # dcg: warn if hook was silently removed from Claude Code settings
 if command -v dcg &>/dev/null && command -v jq &>/dev/null; then

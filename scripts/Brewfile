@@ -19,9 +19,8 @@ brew "eza"
 brew "fd"             # fast `find` replacement; required by snacks.nvim projects picker
 brew "mddog"          # terminal Markdown viewer; the command is `mdd`
 
-# Terminal multiplexers (using both for now)
+# Terminal multiplexer
 brew "tmux"
-brew "zellij"
 
 # Networking / remote access
 brew "tailscale"     # headless daemon for Tailscale SSH (see scripts/setup-tailscale.sh)

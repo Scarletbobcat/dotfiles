@@ -18,9 +18,7 @@ sourceDir = "{{ .chezmoi.sourceDir }}"
     # `chezmoi apply` if your code lives somewhere else on a given machine.
     git_dir_personal = {{ index . "git_dir_personal" | default "~/code/personal/" | quote }}
     git_dir_work     = {{ index . "git_dir_work" | default "~/code/work/" | quote }}
-    # Default theme on Mac — edit chezmoi.toml later to switch.
-    # On Linux, omarchy manages theme switching dynamically and these are
-    # ignored by the relevant templates.
+    # Default theme — edit chezmoi.toml later to switch.
     theme_ghostty = "Everforest Dark Hard"
     theme_nvim = "everforest"
     theme_nvim_bg = "soft"
