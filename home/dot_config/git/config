@@ -1,10 +1,10 @@
 # ~/.config/git/config — managed by chezmoi (XDG location)
 
-# Work identity, used everywhere except ~/code/personal/ (see the end of this
-# file).
+# Names and emails are not in this repo. They go in ~/.gitconfig, which git
+# reads after this file; see docs/git-accounts.md. Until that file exists, git
+# refuses to commit instead of guessing an email.
 [user]
-	name = tienhoang-k2vp
-	email = tien@k2vp.com
+	useConfigOnly = true
 
 [init]
 	defaultBranch = main
@@ -68,8 +68,3 @@
 
 [credential]
 	helper = !/opt/homebrew/bin/gh auth git-credential
-
-# Repos under ~/code/personal/ use the personal identity and GitHub account.
-# Keep this last so it overrides the credential helpers above.
-[includeIf "gitdir:~/code/personal/"]
-	path = ~/.config/git/config-personal

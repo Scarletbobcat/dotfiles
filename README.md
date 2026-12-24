@@ -19,6 +19,9 @@ chezmoi init --apply -S "$(pwd)"
 exec zsh
 ```
 
+Then set your git names and emails by hand, once per machine:
+[docs/git-accounts.md](docs/git-accounts.md). They are not in this repo.
+
 The installer prints the remaining logins at the end. See
 [docs/setup.md](docs/setup.md) for what it installs.
 
@@ -66,7 +69,7 @@ To remove a tool, delete those same pieces, then delete the live copies.
 ## Good to know
 
 - **Secrets** go in `~/.localrc`, which is not tracked. This repo is public.
-- **Git accounts** switch by directory. See
+- **Git accounts** switch by directory, using files outside this repo. See
   [docs/git-accounts.md](docs/git-accounts.md).
 - **Themes** are plain values in `home/dot_config/ghostty/config` and
   `home/dot_config/nvim/lua/plugins/theme.lua`.
