@@ -20,7 +20,6 @@ dot_config/              Mirrors ~/.config/. Subdirectories below.
 ├── nvim/                LazyVim setup
 ├── starship.toml        Prompt config (Omarchy default — Everforest)
 ├── tmux/                tmux.conf
-├── zed/                 Zed editor settings
 ├── zellij/              Zellij config + layouts (ai-coding.kdl)
 └── zsh/aliases.zsh      Cross-platform zsh aliases (sourced from ~/.zshrc)
 
