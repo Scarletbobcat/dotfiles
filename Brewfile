@@ -1,6 +1,5 @@
-# macOS package list — installed via `scripts/install-mac.sh`.
-# Run `brew bundle dump --file=scripts/Brewfile --force` to regenerate
-# from currently-installed packages.
+# macOS package list — installed via `scripts/install.sh`.
+# Run `brew bundle` in this directory to install anything missing.
 #
 # Formulae from third-party taps need `trusted: true`: Homebrew 7+ refuses to
 # load formulae from taps you have not trusted.
@@ -16,6 +15,7 @@ brew "fzf"
 
 # Modern CLI tools
 brew "eza"
+brew "bat"            # file preview in the `ff` picker
 brew "fd"             # fast `find` replacement; required by snacks.nvim projects picker
 brew "mddog"          # terminal Markdown viewer; the command is `mdd`
 
@@ -71,7 +71,7 @@ brew "gdal"
 brew "humansignal/tap/label-studio", trusted: true
 
 # UBS runtime and scanning dependencies (git and jq are listed above).
-# br, bv, ntm, ubs, and am come from their official installers in install-mac.sh.
+# br, bv, ntm, ubs, and am come from their official installers in install.sh.
 brew "bash"           # UBS requires Bash 4+; macOS ships Bash 3.2
 brew "python"         # scanner helpers
 brew "ripgrep"
@@ -92,7 +92,7 @@ cask "font-menlo-for-powerline"
 cask "tableplus"
 
 # AI coding assistants and apps
-cask "codex"          # CLI; Claude Code uses its native installer in install-mac.sh
+cask "codex"          # CLI; Claude Code uses its native installer in install.sh
 cask "claude"
 cask "chatgpt"
 

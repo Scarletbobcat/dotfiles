@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Bootstrap a fresh Mac. Idempotent: safe to re-run.
-# Usage:  ./scripts/install-mac.sh
+# Usage:  ./scripts/install.sh
 #
 # Optional: set POSTMARK_SERVER_TOKEN and DEFAULT_SENDER_EMAIL (e.g. from
 # `op read`) to also add the Postmark MCP server to Claude Code.
@@ -149,7 +149,7 @@ else
 fi
 
 step "Installing packages from Brewfile (the long one)"
-brew_bundle_with_progress "$SCRIPT_DIR/Brewfile"
+brew_bundle_with_progress "$SCRIPT_DIR/../Brewfile"
 
 # Make brew binaries available in this script (Brewfile-installed mise needs to be on PATH)
 eval "$(/opt/homebrew/bin/brew shellenv)"
@@ -279,9 +279,8 @@ echo "  1. Initialize chezmoi against this repo (replace the path if you cloned"
 echo "     somewhere other than $DOTFILES_DIR):"
 echo "       chezmoi init --apply -S \"$DOTFILES_DIR\" \\"
 echo "         https://github.com/Scarletbobcat/dotfiles.git"
-echo "     Enter your work name and email when prompted. Clone work repos into"
-echo "     ~/code/<repo> (default identity; NTM looks in ~/code) and personal ones"
-echo "     into ~/code/personal/<repo> (switches to the personal identity)."
+echo "     Clone work repos into ~/code/<repo> and personal ones into"
+echo "     ~/code/personal/<repo>, which switches the git identity and account."
 echo "     On subsequent re-runs you can just use: chezmoi apply"
 echo "  2. Restart your terminal (or run 'exec zsh') to pick up the new shell setup"
 echo "  3. Log in: 'gh auth login' (once per GitHub account), claude, codex,"
