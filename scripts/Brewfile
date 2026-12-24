@@ -17,6 +17,7 @@ brew "fzf"
 # Modern CLI tools
 brew "eza"
 brew "fd"             # fast `find` replacement; required by snacks.nvim projects picker
+brew "mddog"          # terminal Markdown viewer; the command is `mdd`
 
 # Terminal multiplexers (using both for now)
 brew "tmux"
@@ -80,8 +81,9 @@ brew "ast-grep"       # syntax-aware JavaScript/TypeScript scans
 # Editors
 brew "neovim"
 
-# Terminal emulator
+# Terminal emulators (trying cmux alongside Ghostty; cmux also reads ~/.config/ghostty/config)
 cask "ghostty"
+cask "cmux"
 
 # Fonts
 cask "font-fira-code-nerd-font"
