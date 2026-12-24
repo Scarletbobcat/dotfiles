@@ -5,13 +5,8 @@
 # NOTE: chezmoi uses alternate delimiters in this file because
 # NTM's [agents] section uses {{...}} for its own command templates.
 
-# Base directory for projects (set projects_dir in chezmoi.toml to override).
-# Preserve older configs that do not have projects_dir yet.
-<% $projectsDir := printf "%s/code" .chezmoi.homeDir -%>
-<% if eq (index . "git_dir_personal") "~/github/personal/" -%>
-<% $projectsDir = printf "%s/github" .chezmoi.homeDir -%>
-<% end -%>
-projects_base = <% index . "projects_dir" | default $projectsDir | quote %>
+# Base directory for projects. NTM needs an absolute path.
+projects_base = <% printf "%s/code" .chezmoi.homeDir | quote %>
 
 # UI Theme (mocha, macchiato, nord, latte, auto)
 # theme = "auto"
