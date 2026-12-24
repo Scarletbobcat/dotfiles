@@ -1,6 +1,0 @@
-# Files that live in the source repo but should NOT be copied to $HOME.
-# Patterns match relative target paths. Plain filenames match only the root,
-# so README/LICENSE files inside managed subdirectories remain included.
-scripts/**
-README.md
-LICENSE
