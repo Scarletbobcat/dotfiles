@@ -54,10 +54,10 @@ the packages in the Brewfile automatically.
 git clone https://github.com/Scarletbobcat/dotfiles ~/code/personal/dotfiles
 cd ~/code/personal/dotfiles
 
-# Install Homebrew if missing and Brewfile packages (CLIs, apps, fonts, and
-# VS Code extensions). Install Node.js via mise, Claude Code with its native
-# installer, global npm tools through mise, plus br, bv, ntm, ubs, am, and the
-# Basecamp CLI. Add user-scope MCP servers to Claude Code.
+# Install Homebrew if missing and Brewfile packages (CLIs, apps, and fonts).
+# Install Node.js via mise, Claude Code with its native installer, global npm
+# tools through mise, plus br, bv, ntm, ubs, am, and the Basecamp CLI. Add
+# user-scope MCP servers to Claude Code.
 ./scripts/install-mac.sh
 
 # Initialize chezmoi against this repo (prompts for name + email, populates

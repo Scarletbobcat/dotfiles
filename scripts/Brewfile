@@ -89,20 +89,9 @@ cask "cmux"
 cask "font-fira-code-nerd-font"
 cask "font-menlo-for-powerline"
 
-# GUI editors and dev apps
-cask "visual-studio-code"
+# GUI dev apps
 cask "tableplus"
 cask "figma"
-
-# VS Code extensions (installed after the visual-studio-code cask)
-vscode "ms-azuretools.vscode-containers"
-vscode "ms-python.debugpy"
-vscode "ms-python.python"
-vscode "ms-python.vscode-pylance"
-vscode "ms-python.vscode-python-envs"
-vscode "ms-vscode-remote.remote-containers"
-vscode "ms-vsliveshare.vsliveshare"
-vscode "redhat.vscode-xml"
 
 # AI coding assistants and apps
 cask "codex"          # CLI; Claude Code uses its native installer in install-mac.sh
