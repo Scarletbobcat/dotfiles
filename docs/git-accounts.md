@@ -29,8 +29,5 @@ by hand, once per machine. chezmoi doesn't manage either one.
 
 Then run `gh auth login` once for each account and leave the work account active.
 
-Commits include your email, and on a public repo anyone can read it. To hide it,
-use the `noreply` address from GitHub → Settings → Emails as the personal email.
-
 This covers `git` only. `gh` commands such as `gh pr create` always use the
 active account; change it with `gh auth switch`.
