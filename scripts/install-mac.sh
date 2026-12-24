@@ -132,6 +132,11 @@ done &
 SUDO_KEEPALIVE_PID=$!
 trap 'kill "$SUDO_KEEPALIVE_PID" 2>/dev/null || true' EXIT
 
+step "Setting macOS keyboard preferences"
+# Repeat a held key instead of showing the accent menu, so holding j/k scrolls
+# in Neovim. Apps pick this up the next time they open.
+defaults write -g ApplePressAndHoldEnabled -bool false
+
 step "Checking Homebrew"
 if ! command -v brew &>/dev/null; then
   echo "Homebrew not installed. Installing..."
